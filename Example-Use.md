@@ -38,11 +38,11 @@ using AssetLoader;
 
 namespace ExampleMod
 {
-	internal static class Patches
-	{
-		//string constants to make code cleaner and more reusable
-		private const string HOMEMADE_SOUP_NAME = "GEAR_HomeMadeSoup";
-		private const string HOMEMADE_SOUP_CRAFTING_ICON_NAME = "ico_CraftItem__GenericTea";
+    internal static class Patches
+    {
+        //string constants to make code cleaner and more reusable
+        private const string HOMEMADE_SOUP_NAME = "GEAR_HomeMadeSoup";
+        private const string HOMEMADE_SOUP_CRAFTING_ICON_NAME = "ico_CraftItem__GenericTea";
 
         //
         // Patch to add the Homemade Soup blueprint goes here.
@@ -52,7 +52,7 @@ namespace ExampleMod
         // For example, the hook is "GEAR_Hook"
         // This would change the hook's icon in the crafting menu. 
         //
-        
+    
         //This is a patch to attach the icon to the blueprint
         //We are patching the "Setup" method of BlueprintDisplayItem. 
         //This runs almost every time you scroll in the crafting menu.
@@ -63,21 +63,21 @@ namespace ExampleMod
             {
                 if (bpi?.m_CraftedResult?.name == HOMEMADE_SOUP_NAME) //we only want to change the Blueprint
                 {
-					Texture2D HomemadeSoupTexture = Utils.GetCachedTexture(HOMEMADE_SOUP_CRAFTING_ICON_NAME); //get icon from the cache if possible
-					if (HomemadeSoupTexture) //if it's already in the game files, attach it to the blueprint
+                    Texture2D HomemadeSoupTexture = Utils.GetCachedTexture(HOMEMADE_SOUP_CRAFTING_ICON_NAME); //get icon from the cache if possible
+                    if (HomemadeSoupTexture) //if it's already in the game files, attach it to the blueprint
                     {
-						__instance.m_Icon.mTexture = HomemadeSoupTexture;
+                        __instance.m_Icon.mTexture = HomemadeSoupTexture;
                     }
                     else //if it's not in the cache, we need to load it from the asset bundle
-					{
-						AssetBundle a = ModAssetBundleManager.GetAssetBundle(Implementation.PATH); //Load the registered asset bundle
-						if (a && a.Contains(HOMEMADE_SOUP_CRAFTING_ICON_NAME) ) //If the bundle was loaded correctly and contains the icon
-						{
-							HomemadeSoupTexture = a.LoadAsset(HOMEMADE_SOUP_CRAFTING_ICON_NAME).Cast<Texture2D>(); //Get the icon and assign to the texture variable
-							Utils.CacheTexture(HOMEMADE_SOUP_CRAFTING_ICON_NAME, HomemadeSoupTexture); //Cache the icon texture
-							__instance.m_Icon.mTexture = HomemadeSoupTexture; //attach it to the blueprint
-						}
-					}
+                    {
+                        AssetBundle a = ModAssetBundleManager.GetAssetBundle(Implementation.PATH); //Load the registered asset bundle
+                        if (a && a.Contains(HOMEMADE_SOUP_CRAFTING_ICON_NAME) ) //If the bundle was loaded correctly and contains the icon
+                        {
+                            HomemadeSoupTexture = a.LoadAsset(HOMEMADE_SOUP_CRAFTING_ICON_NAME).Cast<Texture2D>(); //Get the icon and assign to the texture variable
+                            Utils.CacheTexture(HOMEMADE_SOUP_CRAFTING_ICON_NAME, HomemadeSoupTexture); //Cache the icon texture
+                            __instance.m_Icon.mTexture = HomemadeSoupTexture; //attach it to the blueprint
+                        }
+                    }
                 }
             }
         }
@@ -86,8 +86,11 @@ namespace ExampleMod
 ```
 
 In the Assembly Info file, 
+
 paste at the beginning of the file:
+
 `using MelonLoader;`
+
 paste at the end of the file:
 ```
 [assembly: MelonInfo(typeof(ExampleMod.Implementation), "ExampleMod", "1.0", "yourname")]
