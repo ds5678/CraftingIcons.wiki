@@ -64,7 +64,7 @@ namespace ExampleMod
                 if (bpi?.m_CraftedResult?.name == HOMEMADE_SOUP_NAME) //we only want to change the Blueprint
                 {
                     Texture2D HomemadeSoupTexture = Utils.GetCachedTexture(HOMEMADE_SOUP_CRAFTING_ICON_NAME); //get icon from the cache if possible
-                    if (HomemadeSoupTexture) //if it's already in the game files, attach it to the blueprint
+                    if (HomemadeSoupTexture) //if it's already in the cache, attach it to the blueprint
                     {
                         __instance.m_Icon.mTexture = HomemadeSoupTexture;
                     }
