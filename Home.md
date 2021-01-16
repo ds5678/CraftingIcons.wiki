@@ -1,2 +1,1 @@
-Welcome to the CraftingIcons wiki!
-
+Welcome to the CraftingIcons wiki! I made this wiki to help developers use [AssetLoader](https://github.com/ds5678/AssetLoader) and my crafting icon asset bundle. See the [example use page](https://github.com/ds5678/CraftingIcons/wiki/Example-Use) for an example project showing how to use everything.
