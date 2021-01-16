@@ -41,7 +41,7 @@ namespace ExampleMod
         // Patch to add the Homemade Soup blueprint goes here.
         // I ommitted it for clarity.
         // If you wish to try this code out without adding a Homemade Soup blueprint,
-        // you can simply change HOMEMADE_SOUP_NAME to one the craftable gear names.
+        // you can simply change HOMEMADE_SOUP_NAME to one of the craftable gear names.
         // For example, the hook is "GEAR_Hook"
         // This would change the hook's icon in the crafting menu. 
         //
