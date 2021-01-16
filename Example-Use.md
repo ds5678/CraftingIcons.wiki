@@ -16,7 +16,7 @@ namespace ExampleMod
         {
             ModAssetBundleManager.RegisterAssetBundle(PATH); 
             // Need to register the asset bundle before it can be used
-            // If the asset cannot be found, it will throw an exception with the full path of the location it searched at.
+            // If the asset bundle cannot be found, it will throw an exception with the full path of the location it searched at.
         }
     }
 }
