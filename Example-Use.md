@@ -1,6 +1,12 @@
-In order to illustrate how this asset bundle might be used, I've made a small example project. This project makes use of [AssetLoader](https://github.com/ds5678/AssetLoader) to load the asset bundle.
+In order to illustrate how this asset bundle might be used, I've made a small example project. 
 
-In the Implementation file:
+This project makes use of [AssetLoader](https://github.com/ds5678/AssetLoader) to load the asset bundle. It will need to be placed in your mods folder.
+
+In your mods folder, create a folder called "External Assets" which will hold all your asset bundles. Inside place [craftingicons](https://github.com/ds5678/CraftingIcons/releases).
+
+Start a new mod project in Visual Studio.
+
+In the Implementation file paste:
 ```
 using MelonLoader;
 using AssetLoader;
@@ -14,6 +20,7 @@ namespace ExampleMod
         public const string PATH = @"ExternalAssets\craftingicons"; //Location and name of the asset bundle within the Mods Folder
         public override void OnApplicationStart()
         {
+            Debug.Log($"[{Info.Name}] Version {Info.Version} loaded!");
             ModAssetBundleManager.RegisterAssetBundle(PATH); 
             // Need to register the asset bundle before it can be used
             // If the asset bundle cannot be found, it will throw an exception with the full path of the location it searched at.
@@ -22,7 +29,7 @@ namespace ExampleMod
 }
 ```
 
-In the Patches file:
+In the Patches file paste:
 ```
 using Harmony;
 using UnhollowerBaseLib;
@@ -76,4 +83,13 @@ namespace ExampleMod
         }
     }
 }
+```
+
+In the Assembly Info file, 
+paste at the beginning of the file:
+`using MelonLoader;`
+paste at the end of the file:
+```
+[assembly: MelonInfo(typeof(ExampleMod.Implementation), "ExampleMod", "1.0", "yourname")]
+[assembly: MelonGame("Hinterland", "TheLongDark")]
 ```
